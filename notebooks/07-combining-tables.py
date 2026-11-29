@@ -15,7 +15,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.0"
 app = marimo.App(width="medium", sql_output="polars")
 
 
@@ -55,8 +55,6 @@ def _(ask, northwind_database):
     ) AS customer_orders
     """)
 
-    return
-
 
 @app.cell(hide_code=True)
 def _(mo):
@@ -74,7 +72,6 @@ def _(mo):
 
     Every ✏️ is part of this week's work. The **Going further** at the end of an exercise is optional; try it once the rest is done.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -82,7 +79,6 @@ def _(mo):
     mo.md(r"""
     **Work with your agent the same way as in notebook 6.** Try it yourself first, or write the steps in words. Then ask your agent, ask it to explain any line you could not have written, and ask which concepts its answer used. Do exercise A by hand.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -90,7 +86,6 @@ def _(mo):
     mo.md(r"""
     **The data.** This notebook uses two ready-made databases from the course website. `combining-towns.duckdb` holds the same towns and counties as notebook 6, and `combining-northwind.duckdb` holds the Northwind tables, the warehouse the SQL handbook uses. The tables have no keys. The next cell downloads both files into your `data` folder the first time you run it.
     """)
-    return
 
 
 @app.cell
@@ -124,7 +119,6 @@ def _(mo):
     mo.md(r"""
     **What is in the database.** Before we write a query, it is a good idea to ask the database which tables and columns it has, because an ERD drawn somewhere else can use other names. Both databases you query in this notebook, DuckDB here and SQL Server in section 5, keep that list in `information_schema`, a set of tables we can read with `SELECT`. The following query lists the tables in the Northwind database.
     """)
-    return
 
 
 @app.cell
@@ -132,7 +126,6 @@ def _(ask, northwind_database):
     ask(northwind_database, """
         SELECT table_name FROM information_schema.tables ORDER BY table_name
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -140,7 +133,6 @@ def _(mo):
     mo.md(r"""
     There are 11 tables. The next query lists the columns of one of them, `order_details`, with their types.
     """)
-    return
 
 
 @app.cell
@@ -150,7 +142,6 @@ def _(ask, northwind_database):
         FROM information_schema.columns
         WHERE table_name = 'order_details'
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -158,7 +149,6 @@ def _(mo):
     mo.md(r"""
     These are the names to use in a query. Your agent cannot see the database, so paste them in when you ask it for one.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -168,7 +158,6 @@ def _(mo):
 
     The `towns` table keeps only the name of each town's county. To see a town beside its county's population, we have to combine `towns` with `counties`. `JOIN` names the second table, and `ON` specifies which rows go together, here a town and the county it names. The following query lists the five largest towns with the population of their counties.
     """)
-    return
 
 
 @app.cell
@@ -180,7 +169,6 @@ def _(ask, towns_database):
         ORDER BY t.population DESC
         LIMIT 5
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -190,7 +178,6 @@ def _(mo):
 
     On TV shows: [The four shows, with `JOIN`](https://oim-shows.zhili.dev/queries#join-inner)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -198,7 +185,6 @@ def _(mo):
     mo.md(r"""
     **A column can be computed.** `SELECT` accepts arithmetic on columns, `round(x, 1)` rounds a number to one decimal place, and `AS` gives the result a name. This query computes each town's income per person for one month:
     """)
-    return
 
 
 @app.cell
@@ -210,7 +196,6 @@ def _(ask, towns_database):
         ORDER BY monthly_income DESC
         LIMIT 3
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -218,7 +203,6 @@ def _(mo):
     mo.md(r"""
     Sherborn is first, with an income per person of 352,250 dollars a year, or about 29,354 a month.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -234,7 +218,6 @@ def _(mo):
 
     **Going further.** For each county, find the town with the largest share of its people.
     """)
-    return
 
 
 @app.cell
@@ -246,15 +229,12 @@ def _(ask, towns_database):
     ORDER BY t.population DESC
     """)
 
-    return
-
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The query returns 351 rows, which is the same number of towns in the original table. This makes sense because each town belongs to one county, so the JOIN matches every town with its county without adding or removing any towns.
     """)
-    return
 
 
 @app.cell
@@ -272,15 +252,12 @@ def _(ask, towns_database):
     LIMIT 5
     """)
 
-    return
-
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Nantucket has a population share of 100% because the entire county is made up of Nantucket. That means the town's population and the county's population are the same, so dividing one by the other gives 100%.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -292,7 +269,6 @@ def _(mo):
 
     To find those counties, we can use `LEFT JOIN`, which keeps every row of the table on the left, here `counties`. If a county has no matching town, the columns from `towns` contain `NULL` in that row, and `WHERE t.name IS NULL` keeps exactly those rows. The following query finds the counties with no town whose average bill is over $15,000.
     """)
-    return
 
 
 @app.cell
@@ -305,7 +281,6 @@ def _(ask, towns_database):
         WHERE t.name IS NULL
         ORDER BY c.name
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -327,7 +302,6 @@ def _(mo):
     - [The Office shows with no rating](https://oim-shows.zhili.dev/queries#anti-join)
     - [ON and WHERE](https://oim-shows.zhili.dev/queries#on-and-where)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -341,7 +315,6 @@ def _(mo):
 
     **Going further.** List the employees with the number of territories each covers, and check that the counts add up to the rows of `employee_territories`. Then find the same four territories with `WHERE NOT EXISTS (...)`.
     """)
-    return
 
 
 @app.cell
@@ -354,8 +327,6 @@ def _(ask, northwind_database):
     WHERE et.TerritoryID IS NULL
     """)
 
-    return
-
 
 @app.cell(hide_code=True)
 def _(mo):
@@ -364,7 +335,6 @@ def _(mo):
 
     In Northwind, an order can have many lines, and each line is a row in `order_details`. When we join `orders` to `order_details`, the result has one row for each line. An order with three lines appears three times, and its `Freight` value is repeated in each of those rows. To see the effect, we can count the rows in `orders`, in `order_details`, and in the result of the join.
     """)
-    return
 
 
 @app.cell
@@ -377,7 +347,6 @@ def _(ask, northwind_database):
              FROM orders AS o
              JOIN order_details AS d ON d.OrderID = o.OrderID) AS joined
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -385,7 +354,6 @@ def _(mo):
     mo.md(r"""
     There are 16,282 orders and 609,283 order lines. The join has as many rows as `order_details`, one for each line.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -393,7 +361,6 @@ def _(mo):
     mo.md(r"""
     If we add up `Freight` after the join, each order's freight is counted once for each of its lines, so the total is too big. The following query computes the total from `orders` and the total after the join.
     """)
-    return
 
 
 @app.cell
@@ -405,7 +372,6 @@ def _(ask, northwind_database):
              FROM orders AS o
              JOIN order_details AS d ON d.OrderID = o.OrderID) AS freight_after_the_join
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -413,7 +379,6 @@ def _(mo):
     mo.md(r"""
     The total from `orders` is 4,047,470.50. After the join, it is 206,911,676.00, about 51 times as much.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -421,7 +386,6 @@ def _(mo):
     mo.md(r"""
     **Check the key before you join.** Before a join, it is a good idea to count the values that appear more than once in the column you join on. The following query does that for `OrderID` in both tables.
     """)
-    return
 
 
 @app.cell
@@ -431,7 +395,6 @@ def _(ask, northwind_database):
             (SELECT count(*) FROM (SELECT OrderID FROM orders GROUP BY OrderID HAVING count(*) > 1)) AS repeated_in_orders,
             (SELECT count(*) FROM (SELECT OrderID FROM order_details GROUP BY OrderID HAVING count(*) > 1)) AS repeated_in_order_details
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -441,7 +404,6 @@ def _(mo):
 
     On TV shows: [Rows before and after a join](https://oim-shows.zhili.dev/queries#rows-before-and-after) and [Checking the key](https://oim-shows.zhili.dev/queries#checking-the-key)
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -455,7 +417,26 @@ def _(mo):
 
     **Going further.** Build one row per order with its freight and its number of lines, by counting the lines first and joining the counts to `orders`.
     """)
-    return
+
+
+@app.cell
+def _(ask, northwind_database):
+    ask(northwind_database, """
+    SELECT
+        ShipCountry,
+        ROUND(SUM(Freight), 2) AS total_freight
+    FROM orders
+    GROUP BY ShipCountry
+    ORDER BY total_freight DESC
+    """)
+
+
+@app.cell
+def _(ask, northwind_database):
+    ask(northwind_database, """
+    SELECT ROUND(SUM(Freight), 2) AS total_freight
+    FROM orders
+    """)
 
 
 @app.cell(hide_code=True)
@@ -475,7 +456,33 @@ def _(mo):
 
     **Going further.** Compute revenue by category for each year, and find the category that grew the most.
     """)
-    return
+
+
+@app.cell
+def _(ask, northwind_database):
+    ask(northwind_database, """
+    SELECT
+        c.CategoryName,
+        ROUND(SUM(d.UnitPrice * d.Quantity * (1 - d.Discount)), 2) AS revenue
+    FROM order_details AS d
+    JOIN products AS p ON d.ProductID = p.ProductID
+    JOIN categories AS c ON p.CategoryID = c.CategoryID
+    JOIN orders AS o ON d.OrderID = o.OrderID
+    WHERE o.ShipCountry = 'USA'
+    GROUP BY c.CategoryName
+    ORDER BY revenue DESC
+    """)
+
+
+@app.cell
+def _(ask, northwind_database):
+    ask(northwind_database, """
+    SELECT
+        ROUND(SUM(d.UnitPrice * d.Quantity * (1 - d.Discount)), 2) AS total_revenue
+    FROM orders AS o
+    JOIN order_details AS d ON o.OrderID = d.OrderID
+    WHERE o.ShipCountry = 'USA'
+    """)
 
 
 @app.cell(hide_code=True)
@@ -494,7 +501,6 @@ def _(mo):
 
     The cell below reads the server, the login and the password from `.env`, so they never appear in the notebook. It defines `ask_server`, which works like `ask` but takes only the query.
     """)
-    return
 
 
 @app.cell
@@ -523,7 +529,7 @@ def _(mo, os, pl):
             return pl.DataFrame(_cursor.fetchall(), schema=_columns, orient="row")
 
     ask_server("SELECT TOP 5 SalesOrderID, OrderDate, Freight FROM Sales.SalesOrderHeader ORDER BY SalesOrderID")
-    return
+    return (ask_server,)
 
 
 @app.cell(hide_code=True)
@@ -531,7 +537,6 @@ def _(mo):
     mo.md(r"""
     If the connection works, the cell shows the first five orders in `Sales.SalesOrderHeader`.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -547,7 +552,61 @@ def _(mo):
 
     **Going further.** Answer one question of your own about AdventureWorks that needs three tables, and check it against a total you can get from one of them.
     """)
-    return
+
+
+@app.cell
+def _(ask_server):
+    ask_server("""
+    SELECT
+        (SELECT COUNT(*) FROM Sales.SalesOrderHeader) AS orders,
+        (SELECT COUNT(*) FROM Sales.SalesOrderDetail) AS order_details,
+        (SELECT COUNT(*)
+         FROM Sales.SalesOrderHeader AS h
+         JOIN Sales.SalesOrderDetail AS d
+         ON h.SalesOrderID = d.SalesOrderID) AS joined
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The join returns the same number of rows as SalesOrderDetail because each order can have multiple order lines. Each order line matches one order, so the join returns one row per order line. Copy
+    """)
+
+
+@app.cell
+def _(ask_server):
+    ask_server("""
+    SELECT
+        (SELECT SUM(Freight)
+         FROM Sales.SalesOrderHeader) AS total_freight,
+        (SELECT SUM(h.Freight)
+         FROM Sales.SalesOrderHeader AS h
+         JOIN Sales.SalesOrderDetail AS d
+         ON h.SalesOrderID = d.SalesOrderID) AS freight_after_join
+    """)
+
+
+@app.cell
+def _(ask_server):
+    ask_server("""
+    SELECT c.CustomerID
+    FROM Sales.Customer AS c
+    LEFT JOIN Sales.SalesOrderHeader AS h
+    ON c.CustomerID = h.CustomerID
+    WHERE h.SalesOrderID IS NULL
+    """)
+
+
+@app.cell
+def _(ask_server):
+    ask_server("""
+    SELECT p.ProductID, p.Name
+    FROM Production.Product AS p
+    LEFT JOIN Sales.SalesOrderDetail AS d
+    ON p.ProductID = d.ProductID
+    WHERE d.SalesOrderID IS NULL
+    """)
 
 
 @app.cell(hide_code=True)
@@ -557,7 +616,6 @@ def _(mo):
 
     The questions in Part B of the [database project](https://oim6301.github.io/assignments/database-project/) use a few patterns that the sections above do not show on their own. The exercises below practice them on Northwind, and each one names the project questions that are like it.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -575,7 +633,6 @@ def _(mo):
 
     **Going further.** For each region, the number of territories and the number of them that somebody covers.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -591,7 +648,6 @@ def _(mo):
 
     **Going further.** Add each employee's total freight, and check it against `orders` alone.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -607,7 +663,6 @@ def _(mo):
 
     **Going further.** The number of orders for each shipper in each month of 2023.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -623,7 +678,6 @@ def _(mo):
 
     **Going further.** The products whose revenue is above the average of their own category.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -634,7 +688,6 @@ def _(mo):
     1. **What is due is listed under *Before next session* in the post-class notes.** I post them on the session page after each class, with the sections we reached, and the checkpoint on Canvas lists the same items.
     2. **[The database project](https://oim6301.github.io/assignments/database-project/)**, Part B, due Monday 11/16
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -648,7 +701,6 @@ def _(mo):
     - [ ] I can join three tables and check the result against a total I know
     - [ ] I can connect to a database on a server and ask it the same questions in T-SQL
     """)
-    return
 
 
 if __name__ == "__main__":
