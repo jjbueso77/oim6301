@@ -28,6 +28,12 @@ def _(mo):
 
 
 @app.cell
+def _(ask):
+    ask("SHOW TABLES")
+    return
+
+
+@app.cell
 def _(mo):
     import duckdb
     from pathlib import Path
